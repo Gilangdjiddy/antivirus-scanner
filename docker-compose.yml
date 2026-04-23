@@ -1,0 +1,11 @@
+services:
+  antivirus:
+    build: .
+    container_name: plugin-antivirus
+    volumes:
+      - ./plugins_to_scan:/plugins:ro # Mount folder plugin Anda di sini
+    environment:
+      - DISCORD_WEBHOOK_URL=${DISCORD_WEBHOOK_URL}
+      - SCAN_DIRECTORY=/plugins
+      - SCAN_INTERVAL=3600 # Scan setiap 1 jam
+    restart: unless-stopped
